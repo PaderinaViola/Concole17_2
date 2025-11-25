@@ -3,19 +3,19 @@ import Phaser from 'phaser';
 import './style.css';
 
 import charImg from './assets/man_without.png';
+import MainMenu from './scenes/MainMenu';
+import Level1 from './scenes/Level1';
+import Level2 from './scenes/Level2';
 
-//class MainScene extends Phaser.Scene {
-//    create() {
-//        this.add.text(100, 100, 'Phaser + Django + Vitej!', { fill: '#0f0' });
-//    }
-//}
+
+
 
 
 class MainScene extends Phaser.Scene {
     preload() {
         // 2. LOAD IT
         // Use the variable 'starImg', NOT a string path like './assets/star.png'
-        this.load.image('char', charImg);
+        this.load.image('player', playerImg);
     }
 
     create() {
@@ -47,10 +47,11 @@ const config = {
     physics: {
         default: 'arcade',
         arcade: {
-            gravity: { y: 200 }
+            gravity: { y: 0 }, // 0 gravity for top-down, 300 for platformer
+            debug: false
         }
     },
-    scene: MainScene
+    scene: [MainMenu, Level1, Level2]
 };
 
 const game = new Phaser.Game(config);
