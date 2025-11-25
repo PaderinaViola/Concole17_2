@@ -8,6 +8,7 @@ export default class Level1 extends Phaser.Scene {
 
     create() {
         // Background text
+        this.physics.world.setBoundsCollision(true, false, true, true);
         this.add.text(50, 50, 'Level 1: Go Right ->', { fontSize: '32px', fill: '#fff' });
 
         // Spawn Player on the LEFT side (100)
@@ -18,7 +19,7 @@ export default class Level1 extends Phaser.Scene {
         this.player.update();
 
         // LOGIC: If player touches RIGHT edge, go to Level 2
-        if (this.player.x > this.scale.width - 50) {
+        if (this.player.x > this.scale.width ) {
             this.scene.start('Level2');
         }
     }

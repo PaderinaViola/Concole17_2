@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 
 // Import the specific asset
-import playerImg from '../assets/man_without.png'; 
+import player from '../assets/man_without.png'; 
 
 export default class MainMenu extends Phaser.Scene {
     constructor() {
@@ -10,7 +10,7 @@ export default class MainMenu extends Phaser.Scene {
 
     preload() {
         
-        this.load.image('player', playerImg);
+        this.load.image('player', player);
     }
 
     create() {

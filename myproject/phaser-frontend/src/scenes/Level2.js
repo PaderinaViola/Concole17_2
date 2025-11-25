@@ -7,6 +7,7 @@ export default class Level2 extends Phaser.Scene {
     }
 
     create() {
+        this.physics.world.setBoundsCollision(false, true, true, true);
         this.add.text(50, 50, '<- Level 2: Go Left to Return', { fontSize: '32px', fill: '#0f0' });
         
         // Spawn Player slightly away from the left edge so they don't loop instantly
