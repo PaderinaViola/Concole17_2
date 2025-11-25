@@ -19,11 +19,8 @@ class MainScene extends Phaser.Scene {
     }
 
     create() {
-        // 3. USE IT
-        // Use the key 'star' you defined in preload
-        this.add.image(400, 300, 'char');
-        
-        this.add.text(100, 100, 'Assets are working!', { fill: '#0f0' });
+        const man = this.add.image(400, 300, 'char');
+        man.scale = 5.0
     }
 }
 
@@ -32,6 +29,10 @@ const config = {
     // 1. Set base size (optional if using RESIZE, but good for reference)
     width: window.innerWidth,
     height: window.innerHeight,
+    render: {
+        pixelArt: true,      // <- critical
+        antialias: false
+    },
     parent: 'game-container',
     backgroundColor: 0x0C3D57,
     
